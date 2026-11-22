@@ -112,6 +112,17 @@ describe('WranglerRunner', () => {
         })
       );
     });
+
+    it('pipes stdout (while still streaming it) and returns the deploy output', async () => {
+      mockedExeca.mockResolvedValueOnce({ stdout: 'Deployed my-app', stderr: '' } as any);
+      const out = await runner.deploy();
+      expect(out).toBe('Deployed my-app');
+      expect(mockedExeca).toHaveBeenCalledWith(
+        'npx',
+        ['opennextjs-cloudflare', 'deploy'],
+        expect.objectContaining({ stdout: ['pipe', 'inherit'] })
+      );
+    });
   });
 
   describe('build', () => {

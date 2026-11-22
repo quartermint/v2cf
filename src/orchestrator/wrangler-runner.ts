@@ -107,9 +107,16 @@ export class WranglerRunner {
     const result = await execa(
       'npx',
       ['opennextjs-cloudflare', 'deploy'],
-      { ...this.execaOptions, stdio: 'inherit' }
+      // Stream to the terminal AND capture stdout so callers get the deploy output.
+      // (With stdio: 'inherit', execa leaves result.stdout undefined.)
+      {
+        ...this.execaOptions,
+        stdin: 'inherit',
+        stdout: ['pipe', 'inherit'],
+        stderr: 'inherit',
+      }
     );
-    return result.stdout;
+    return result.stdout ?? '';
   }
 
   async build(): Promise<void> {

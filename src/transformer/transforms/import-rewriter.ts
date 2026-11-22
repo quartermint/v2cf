@@ -85,7 +85,7 @@ export const importRewriter: TransformRule = {
         changes.push({
           file: filePath,
           line: pattern.line,
-          description: `Removed ${imp.getModuleSpecifierValue ? pkg : pkg} import and component usage`,
+          description: `Removed ${pkg} import and component usage`,
           confidence: pattern.confidence as 'AUTO' | 'REVIEW' | 'MANUAL',
         });
       }
